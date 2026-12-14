@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Case of the Missing Muse – Giorgi Aptsiauri</title>
+<meta name="claude:search" content="A chic interactive escape-room portfolio for a creative writing lecture. The visitor solves five puzzles (cars, film, travel, nature, interior design) to unlock short pieces by Giorgi Aptsiauri, an 18-year-old PR and communications student. Dark beige, burgundy and blue palette with animated illustrations.">
+<style>
+:root{--bg:#d8c6a6;--card:#eadfc8;--ink:#1d2742;--mut:#5a5f73;--blue:#2f5fa8;--wine:#7a1f33;--line:#1d2742;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1f2e;--card:#272b3f;--ink:#e8dcc4;--mut:#b4b8c8;--blue:#7aa2e8;--wine:#b0405a;--line:#e8dcc4}}
+:root[data-theme="dark"]{--bg:#1c1f2e;--card:#272b3f;--ink:#e8dcc4;--mut:#b4b8c8;--blue:#7aa2e8;--wine:#b0405a;--line:#e8dcc4}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Palatino Linotype",serif;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:620px;margin:auto;padding:18px 16px 40px}
+.orb{position:fixed;border-radius:50%;opacity:.18;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:220px;height:220px;background:var(--wine);top:6%;left:-70px}
+.o2{width:260px;height:260px;background:var(--blue);bottom:4%;right:-90px;animation-delay:-5s}
+.o3{width:90px;height:90px;border:2px solid var(--ink);top:48%;right:8%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(30px,-40px) scale(1.12)}}
+.eyebrow{font:700 11px/1 "Trebuchet MS",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--wine)}
+h1{font:italic 400 34px/1.05 Georgia,serif;margin:8px 0 6px}
+h1 b{color:var(--wine);font-style:normal;font-weight:700}
+.sub{color:var(--mut);margin:0 0 6px;font-size:14px}
+.hero{display:flex;align-items:center;gap:14px}
+.hero svg{width:84px;flex:none;color:var(--wine);animation:sway 3.5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-12deg) translateY(-4px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);border-radius:99px;padding:2px 11px;font-size:12px;letter-spacing:.06em;animation:pop .5s both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.box{background:var(--card);border-radius:4px;box-shadow:0 0 0 4px var(--card),0 0 0 5px var(--line);padding:14px;margin:22px 4px;animation:up .6s both}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.nar{display:flex;gap:10px;font-style:italic;min-height:84px}
+.nar b{font-size:26px;font-style:normal}
+.keys{font-size:20px;letter-spacing:6px;color:var(--wine)}
+.lab{font:700 11px/1 "Trebuchet MS",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 4px}
+.room{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line);padding:12px 6px;cursor:pointer;text-align:center;font-style:italic;animation:up .6s both;transition:transform .2s}
+.room:hover,.room:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+.room svg{width:46px;height:46px;display:block;margin:0 auto 4px;color:var(--blue);animation:bob 3s ease-in-out infinite}
+.room:nth-child(even) svg{animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.room:last-child{grid-column:1/-1}
+.room.done{background:var(--wine);color:#f6ecd9}
+.room.done svg{color:#f6ecd9;animation:none}
+input{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);margin:10px 0}
+button.b{font:700 13px "Trebuchet MS",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--wine);color:#f6ecd9;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer;margin-right:6px}
+button.b.alt{background:transparent;color:var(--blue);border-color:var(--blue)}
+.msg{min-height:26px;font-style:italic}
+.file{border-left:3px solid var(--wine);animation:up .7s both}
+.file h3{margin:6px 0;font:italic 400 22px Georgia,serif}
+.file p{margin:8px 0}
+.tag{font:700 10px "Trebuchet MS",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.hide{display:none}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:5;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main>
+<div class="eyebrow">A creative writing portfolio</div>
+<div class="hero">
+<h1>The Case of the <b>Missing Muse</b></h1>
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="26" cy="26" r="16"/><path d="M38 38l18 18"/><path d="M14 26c5-7 17-7 24 0-7 7-19 7-24 0z" stroke-width="2"/><circle cx="26" cy="26" r="3"/></svg>
+</div>
+<p class="sub"><b>Giorgi Aptsiauri</b> · 18 · PR &amp; Communications, Caucasus University</p>
+<div class="chips" id="chips"></div>
+
+<div class="box nar"><b>🎙️</b><div id="nar"></div></div>
+<div class="box"><span class="lab">Keys found</span><div class="keys" id="keys"></div></div>
+<div class="grid" id="grid"></div>
+
+<div class="box hide" id="pz">
+<div id="pq"></div>
+<input id="ans" autocomplete="off" placeholder="Type your answer…" aria-label="Answer">
+<button class="b" id="go">Unlock</button><button class="b alt" id="hint">Hint</button>
+<div class="msg" id="msg"></div>
+</div>
+
+<div id="files"></div>
+
+<div class="box hide" id="door" style="text-align:center"><div class="lab" style="margin-bottom:10px">All keys found</div><button class="b" id="exit">Open the final door</button></div>
+<div class="box hide" id="end"></div>
+</main>
+
+<script>
+var I={
+car:'<path d="M5 30v-6l5-2 6-8h16l6 8 5 2v6z"/><circle cx="14" cy="32" r="4"/><circle cx="34" cy="32" r="4"/>',
+eye:'<path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="6"/><path d="M9 11l5 5M39 11l-5 5" />',
+bag:'<rect x="8" y="14" width="32" height="26" rx="3"/><path d="M18 14v-4h12v4M8 26h32"/>',
+leaf:'<path d="M24 42V22M24 28c-8 0-12-6-12-12 8 0 12 4 12 12zM24 24c0-8 4-12 12-12 0 8-4 12-12 12z"/>',
+roll:'<rect x="8" y="8" width="28" height="10" rx="2"/><path d="M36 13h4v10H24v6M22 29h4v14h-4z"/>'};
+function ic(k){return'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>'}
+var R=[
+{i:"car",n:"The Garage",q:"Riddle: I’m golden and slippery. Every mechanic checks me before a road trip, and if I run low, the engine sulks. What am I?",a:["oil","engineoil","motoroil"],h:"You change it every few thousand kilometres.",
+ g:"Memoir",t:"Garage Notes",
+ p:["I never planned to be a mechanic, yet I can tell when a car is sad just by its sound. My dad fixes cars for a living and I help him, which mostly means handing over tools and learning that every problem has a story.","The best lesson from the garage: people trust the mechanic who explains the problem in plain words. That is basically PR, only with grease on its hands."]},
+{i:"eye",n:"The Cinema",q:"Emoji movie: 👀 ↔️ 🔒. Which Kubrick film is this?",a:["eyeswideshut"],h:"1999. Masks, mystery, and a lot of whispering.",
+ g:"Film essay",t:"Eyes Wide Shut, Eyes Wide Open",
+ p:["I love films that leave you gorgeously lost: dim lights, strange masks, everyone speaking in riddles. Eyes Wide Shut is the king of that mood, and it taught me that atmosphere can be a whole character.","My friend group is the exact opposite: bright, loud, eyes wide open, zero mystery. Between the two I get balance: I borrow the film’s style and my friends’ chaos, and somehow that becomes my storytelling."]},
+{i:"bag",n:"The Suitcase",q:"Unscramble the letters to find a city: I S B L I T I",a:["tbilisi"],h:"The capital of Georgia.",
+ g:"Travel writing",t:"Postcards From Somewhere",
+ p:["I love travelling because every new place makes me a slightly different version of myself: braver, hungrier, and much worse at reading maps.","My rule of the road: say yes to the odd street food, the long detour, and the friend who says “one more stop.” The best stories hide in the detours."]},
+{i:"leaf",n:"The Green Room",q:"Riddle: Teachers love planting me in school yards. I’m green, I grow tall, and I give shade and air for free. What am I?",a:["tree","atree","trees"],h:"Roots, branches, leaves.",
+ g:"Reflection",t:"The Day We Taught and Planted",
+ p:["At school I joined projects where we taught younger students and made our environment greener. The funny part: the kids taught me more than I taught them, mostly about patience, and that good questions beat clever answers.","Even earlier I made handmade things, because I liked creating something from nothing. Different tools now, same itch: make something people can feel."]},
+{i:"roll",n:"The Renovation",q:"Finish the golden rule of every renovation: “Measure twice, ___ once.”",a:["cut","cutonce"],h:"What you do to the wood. Only once.",
+ g:"Design diary",t:"What My Walls Taught Me",
+ p:["My last renovation turned me into a tiny interior designer overnight. I learned that light changes everything, that a colour looks different at noon and at night, and that “we’ll decide later” is the most expensive sentence in the world.","A room is a mood you can live in. Now I notice textures, corners and colour combinations everywhere, and I love it. It’s storytelling, only with furniture."]}
+];
+var got=[],cur=-1,tw,$=function(i){return document.getElementById(i)},RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var N=["The Muse giggles somewhere. Try again.","Close! Or not. Hard to tell.","Wrong, but stylish. Again.","Hmm. Even the Muse is confused."];
+["Travel","Movies","Fashion","Interior design","Handmade things","Friends"].forEach(function(t,i){var s=document.createElement("span");s.className="chip";s.style.animationDelay=i*.1+"s";s.textContent=t;$("chips").appendChild(s)});
+function say(t){clearInterval(tw);var e=$("nar");if(RM){e.textContent=t;return}e.textContent="";var k=0;tw=setInterval(function(){e.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(tw)},20)}
+function draw(){
+ $("grid").innerHTML="";
+ R.forEach(function(r,i){var d=got.indexOf(i)>-1,b=document.createElement("button");b.className="room"+(d?" done":"");b.style.animationDelay=i*.12+"s";b.innerHTML=ic(r.i)+r.n;b.onclick=function(){open_(i)};$("grid").appendChild(b)});
+ var k="";for(var i=0;i<R.length;i++)k+=got.length>i?"◆ ":"◇ ";$("keys").textContent=k;
+}
+function open_(i){
+ if(got.indexOf(i)>-1){say("Already solved. Read its case file below.");return}
+ cur=i;$("pz").classList.remove("hide");$("pq").textContent=R[i].q;$("ans").value="";$("msg").textContent="";$("ans").focus();say(R[i].n+". Take your time. Or don’t. I’m a narrator, not a clock.");
+}
+function conf(){if(RM)return;var c=["#7a1f33","#2f5fa8","#c9a96e","#e8dcc4"];for(var i=0;i<50;i++){var s=document.createElement("span");s.className="cf";s.style.left=Math.random()*100+"vw";s.style.background=c[i%4];s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3600,s)}}
+$("go").onclick=function(){
+ if(cur<0)return;
+ var v=$("ans").value.toLowerCase().replace(/[^a-z]/g,"");
+ if(R[cur].a.indexOf(v)>-1){
+  got.push(cur);var r=R[cur],d=document.createElement("div");d.className="box file";
+  d.innerHTML='<span class="tag">'+r.g+'</span><h3>'+r.t+'</h3>'+r.p.map(function(x){return"<p>"+x+"</p>"}).join("");
+  $("files").appendChild(d);d.scrollIntoView({behavior:RM?"auto":"smooth"});
+  $("pz").classList.add("hide");cur=-1;draw();
+  say(got.length<R.length?"Key found. A new case file appears. "+(R.length-got.length)+" to go.":"Every key found. The door is calling…");
+  if(got.length==R.length)$("door").classList.remove("hide");
+ }else{$("msg").textContent=N[Math.floor(Math.random()*N.length)];$("pz").classList.remove("shake");void $("pz").offsetWidth;$("pz").classList.add("shake")}
+};
+$("ans").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("hint").onclick=function(){if(cur>-1)$("msg").textContent="Hint: "+R[cur].h};
+$("exit").onclick=function(){
+ $("door").classList.add("hide");var e=$("end");e.classList.remove("hide");
+ e.innerHTML='<div class="tag">Case closed</div><h2 style="font:italic 400 28px Georgia,serif;margin:6px 0">The Muse was found.</h2><p>He was hiding behind a pile of unfinished drafts, wearing a mask and eating snacks. Classic.</p><p>I’m Giorgi, 18, a PR and communications student at Caucasus University. I love travelling, movies, fashion, interior design, handmade things, and most of all my friends. I write the way I talk: plainly, with humor, and with a story hiding inside.</p><p style="color:var(--mut);font-size:14px">Thank you for playing, and for reading. ✦</p><p style="color:var(--mut);font-size:11px;letter-spacing:.05em;text-align:center;margin:18px 0 0">please hire me</p>';
+ e.scrollIntoView({behavior:RM?"auto":"smooth"});say("You escaped. The Muse sends his regards.");conf();
+};
+draw();say("Welcome, detective. You’re locked in Giorgi’s study and his Muse has vanished. Solve five puzzles, collect five keys, read his work, and escape.");
+</script>
+</body>
+</html>
